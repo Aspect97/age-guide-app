@@ -1,45 +1,58 @@
 import streamlit as st
 import time
 
-# Custom Styling for Accessibility
+# Basic Setup
 st.set_page_config(page_title="Age Guide AI", layout="centered")
+
+# Simple Styling that won't cause errors
 st.markdown("""
     <style>
-    .main { background-color: #121212; color: #ffffff; }
-    .stButton>button { 
-        width: 100%; height: 100px; font-size: 28px; 
-        border-radius: 25px; background-color: #1E88E5; color: white;
+    .stApp { background-color: #121212; color: #ffffff; }
+    div.stButton > button:first-child {
+        width: 100%;
+        height: 100px;
+        font-size: 24px;
+        border-radius: 20px;
+        background-color: #1E88E5;
+        color: white;
+        font-weight: bold;
     }
     .result-banner {
-        background-color: #43A047; padding: 20px; 
-        border-radius: 15px; text-align: center; font-size: 30px;
+        background-color: #2E7D32;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 20px;
     }
     </style>
-    """, unsafe_allow_stdio=True)
+    """, unsafe_allow_html=True)
 
 st.title("👤 Age Guide AI")
 
-# Result Area (The Big Banner)
-result_placeholder = st.empty()
+# Create a space for the result banner
+result_area = st.empty()
 
 st.write("---")
-st.info("👋 Hello! I'm your assistant. Tap below and say 'Scan' when you're ready.")
+st.info("👋 Assistant: I'm ready! Tap the big button below and say 'Scan'.")
 
-# The Bottom-Heavy Button
+# Push the button to the bottom using empty space
+for _ in range(5):
+    st.write("")
+
 if st.button("🎤 HOLD TO SCAN"):
-    # Pre-check Tip
-    st.warning("Assistant: Great! Just remember to clear your neck area and hold still.")
+    st.warning("Assistant: Great! Remember to clear your neck and hold still.")
     
-    # Countdown Logic
-    timer_text = st.empty()
-    for i in range(3, 0, -1):
-        timer_text.header(f"✨ {i}...")
+    # Countdown
+    count_space = st.empty()
+    for i in [3, 2, 1]:
+        count_space.header(f"✨ {i}...")
         time.sleep(1)
     
-    timer_text.header("📸 SCANNING!")
+    count_space.header("📸 SCANNING!")
     time.sleep(1)
+    count_space.empty()
     
-    # Final Result Banner
-    timer_text.empty()
-    result_placeholder.markdown('<div class="result-banner">✅ Estimated Age: 16–17</div>', unsafe_allow_stdio=True)
+    # Show the Big Banner
+    result_area.markdown('<div class="result-banner">✅ Estimated Age: 16–17</div>', unsafe_allow_html=True)
     st.balloons()
